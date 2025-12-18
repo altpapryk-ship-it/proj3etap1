@@ -1,0 +1,64 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Element {
+    int dane;
+    struct Element* prev;
+    struct Element* next;
+};
+
+
+void dodaj_na_koniec(struct Element** head, struct Element** tail, int wartosc)
+{
+    struct Element* nowy = malloc(sizeof(struct Element));
+    if (nowy == NULL) return;
+
+    nowy->dane = wartosc;
+    nowy->next = NULL;
+    nowy->prev = *tail;
+
+    if (*tail != NULL)
+        (*tail)->next = nowy;
+    else
+        *head = nowy;   // lista była pusta
+
+    *tail = nowy;
+}
+
+void wyswietl_liste(struct Element* head)
+{
+    struct Element* temp = head;
+    while (temp != NULL)
+    {
+        printf("%d ", temp->dane);
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+void wyczysc_liste(struct Element* head)
+{
+    struct Element* temp;
+    while (head != NULL)
+    {
+        temp = head;
+        head = head->next;
+        free(temp);
+    }
+}
+
+int main()
+{
+    struct Element* poczatek = NULL;
+    struct Element* koniec = NULL;
+
+    dodaj_na_koniec(&poczatek, &koniec, 10);
+    dodaj_na_koniec(&poczatek, &koniec, 20);
+    dodaj_na_koniec(&poczatek, &koniec, 30);
+    dodaj_na_koniec(&poczatek, &koniec, 40);
+
+    wyswietl_liste(poczatek);
+
+    wyczysc_liste(poczatek);
+    return 0;
+}
